@@ -1,0 +1,40 @@
+{
+  "name": "neural-arcade",
+  "version": "1.0.0",
+  "description": "NEURAL ARCADE — a daily AI-concepts learning game (installable PWA)",
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc --noEmit && vite build",
+    "preview": "vite preview",
+    "test": "vitest run",
+    "typecheck": "tsc --noEmit"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/lockbox-cmd/ai-arcade.git"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "bugs": {
+    "url": "https://github.com/lockbox-cmd/ai-arcade/issues"
+  },
+  "homepage": "https://github.com/lockbox-cmd/ai-arcade#readme",
+  "dependencies": {
+    "@anthropic-ai/sdk": "^1.20.0",
+    "@fontsource/orbitron": "^5.3.1",
+    "@fontsource/press-start-2p": "^5.3.1",
+    "@preact/signals": "^2.12.0",
+    "idb-keyval": "^6.3.0",
+    "preact": "^11.3.0"
+  },
+  "devDependencies": {
+    "@preact/preset-vite": "^2.10.6",
+    "typescript": "^7.0.2",
+    "vite": "^8.4.3",
+    "vite-plugin-pwa": "^2.0.0",
+    "vitest": "^5.1.2"
+  },
+  "private": true,
+  "type": "module"
+}
