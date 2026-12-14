@@ -14,7 +14,19 @@
     <title>NEURAL ARCADE</title>
   </head>
   <body>
-    <div id="app"></div>
+    <div id="app"><div id="boot" style="color:#8be9fd;font-family:sans-serif;text-align:center;padding:40vh 24px 0">Loading NEURAL ARCADE…</div></div>
+    <script>
+      // Show any startup failure on screen instead of a blank page (helps diagnose phones).
+      (function () {
+        function show(msg) {
+          var el = document.getElementById('boot');
+          if (el) el.innerHTML = 'NEURAL ARCADE could not start on this browser.<br><br><small style="color:#ff79c6">' + String(msg).replace(/</g, '&lt;') + '</small><br><br><small>' + navigator.userAgent.replace(/</g, '&lt;') + '</small>';
+        }
+        window.addEventListener('error', function (e) { show(e.message || 'Script error'); });
+        window.addEventListener('unhandledrejection', function (e) { show((e.reason && e.reason.message) || e.reason); });
+        setTimeout(function () { if (document.getElementById('boot')) show('Timed out while loading. Try reloading, or check Screen Time / content restrictions.'); }, 12000);
+      })();
+    </script>
     <script type="module" src="/src/main.tsx"></script>
   </body>
 </html>

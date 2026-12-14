@@ -5,6 +5,8 @@ import { VitePWA } from 'vite-plugin-pwa';
 // Relative base so the build works at https://<user>.github.io/<repo>/ and anywhere else.
 export default defineConfig({
   base: './',
+  // Older iPhones (iOS 14+) need down-levelled JS; Vite's default targets Safari 16+.
+  build: { target: ['es2020', 'safari14', 'chrome87', 'firefox78'] },
   plugins: [
     preact(),
     VitePWA({

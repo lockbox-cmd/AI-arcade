@@ -6,7 +6,11 @@ let ctx: AudioContext | null = null;
 
 function audio(): AudioContext | null {
   try {
-    ctx ??= new AudioContext();
+    if (!ctx) {
+      const AC = window.AudioContext || (window as unknown as { webkitAudioContext?: typeof AudioContext }).webkitAudioContext;
+      if (!AC) return null;
+      ctx = new AC();
+    }
     if (ctx.state === 'suspended') void ctx.resume();
     return ctx;
   } catch {

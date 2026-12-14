@@ -112,7 +112,7 @@ export function toast(t: Omit<Toast, 'id'>) {
 export function mutate(fn: (p: Profile) => void) {
   const current = profile.value;
   if (!current) return;
-  const p = structuredClone(current);
+  const p = (typeof structuredClone === 'function' ? structuredClone(current) : JSON.parse(JSON.stringify(current)));
   const beforeLevel = levelInfo(p.xp).level;
   ensureWeek(p, weekKey());
   fn(p);

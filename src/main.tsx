@@ -9,4 +9,6 @@ import { loadStore } from './core/store';
 
 registerSW({ immediate: true });
 void loadStore();
-render(<App />, document.getElementById('app')!);
+const root = document.getElementById('app')!;
+root.textContent = '';
+render(<App />, root);
